@@ -1,0 +1,65 @@
+{
+  "$defs": {
+    "AuditActor": {
+      "description": "Who performed an audited action.",
+      "enum": [
+        "user",
+        "agent",
+        "system",
+        "tool"
+      ],
+      "title": "AuditActor",
+      "type": "string"
+    }
+  },
+  "description": "An immutable, hash-chained audit log entry.",
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "sequence": {
+      "title": "Sequence",
+      "type": "integer"
+    },
+    "type": {
+      "title": "Type",
+      "type": "string"
+    },
+    "actor": {
+      "$ref": "#/$defs/AuditActor"
+    },
+    "subject": {
+      "default": "",
+      "title": "Subject",
+      "type": "string"
+    },
+    "details": {
+      "additionalProperties": true,
+      "title": "Details",
+      "type": "object"
+    },
+    "previous_hash": {
+      "default": "",
+      "title": "Previous Hash",
+      "type": "string"
+    },
+    "hash": {
+      "default": "",
+      "title": "Hash",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "sequence",
+    "type",
+    "actor"
+  ],
+  "title": "AuditEvent",
+  "type": "object"
+}

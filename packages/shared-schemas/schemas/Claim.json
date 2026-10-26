@@ -1,0 +1,117 @@
+{
+  "$defs": {
+    "ClaimType": {
+      "description": "Labels for claims that distinguish epistemic status.",
+      "enum": [
+        "fact",
+        "inference",
+        "hypothesis",
+        "unknown"
+      ],
+      "title": "ClaimType",
+      "type": "string"
+    },
+    "EvidenceRef": {
+      "description": "A pointer to a stored evidence record.",
+      "properties": {
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "byte_range": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Byte Range"
+        },
+        "line_range": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line Range"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id"
+      ],
+      "title": "EvidenceRef",
+      "type": "object"
+    }
+  },
+  "description": "A labeled statement with epistemic status and evidence citations.",
+  "properties": {
+    "claim_id": {
+      "title": "Claim Id",
+      "type": "string"
+    },
+    "type": {
+      "$ref": "#/$defs/ClaimType"
+    },
+    "statement": {
+      "title": "Statement",
+      "type": "string"
+    },
+    "evidence_refs": {
+      "items": {
+        "$ref": "#/$defs/EvidenceRef"
+      },
+      "title": "Evidence Refs",
+      "type": "array"
+    },
+    "reasoning": {
+      "default": "",
+      "title": "Reasoning",
+      "type": "string"
+    },
+    "contradictions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Contradictions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "type",
+    "statement"
+  ],
+  "title": "Claim",
+  "type": "object"
+}

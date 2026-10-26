@@ -1,0 +1,205 @@
+{
+  "$defs": {
+    "AccountRequirements": {
+      "description": "Account requirements for testing in a program.",
+      "properties": {
+        "requirements": {
+          "default": "",
+          "title": "Requirements",
+          "type": "string"
+        }
+      },
+      "title": "AccountRequirements",
+      "type": "object"
+    },
+    "AutomationRules": {
+      "description": "Automation restrictions for a program.",
+      "properties": {
+        "allowed": {
+          "default": true,
+          "title": "Allowed",
+          "type": "boolean"
+        },
+        "max_rps": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Rps"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "title": "AutomationRules",
+      "type": "object"
+    },
+    "PolicySource": {
+      "description": "A reference to an official source for a program rule.",
+      "properties": {
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "quote_hash": {
+          "default": "",
+          "title": "Quote Hash",
+          "type": "string"
+        },
+        "retrieved_at": {
+          "format": "date-time",
+          "title": "Retrieved At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "title": "PolicySource",
+      "type": "object"
+    }
+  },
+  "description": "A structured profile for a bug bounty program.\n\nContains all rules, scope, and requirements needed by the scope engine\nand agents to operate within the program's boundaries.",
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "platform": {
+      "default": "",
+      "title": "Platform",
+      "type": "string"
+    },
+    "official_url": {
+      "default": "",
+      "title": "Official Url",
+      "type": "string"
+    },
+    "assets_in_scope": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Assets In Scope",
+      "type": "array"
+    },
+    "assets_out_of_scope": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Assets Out Of Scope",
+      "type": "array"
+    },
+    "methods_allowed": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Methods Allowed",
+      "type": "array"
+    },
+    "methods_prohibited": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Methods Prohibited",
+      "type": "array"
+    },
+    "automation": {
+      "$ref": "#/$defs/AutomationRules"
+    },
+    "accounts": {
+      "$ref": "#/$defs/AccountRequirements"
+    },
+    "vuln_classes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Vuln Classes",
+      "type": "array"
+    },
+    "severity_rules": {
+      "default": "",
+      "title": "Severity Rules",
+      "type": "string"
+    },
+    "reward_criteria": {
+      "default": "",
+      "title": "Reward Criteria",
+      "type": "string"
+    },
+    "required_report_fields": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Required Report Fields",
+      "type": "array"
+    },
+    "disclosure_rules": {
+      "default": "",
+      "title": "Disclosure Rules",
+      "type": "string"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/PolicySource"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "version": {
+      "default": "1",
+      "title": "Version",
+      "type": "string"
+    },
+    "verified_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Verified At"
+    },
+    "verified_by": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Verified By"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "title": "ProgramProfile",
+  "type": "object"
+}

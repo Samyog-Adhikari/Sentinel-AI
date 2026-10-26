@@ -1,0 +1,22 @@
+{
+  "description": "Current budget state.",
+  "properties": {
+    "total_budget_usd": {
+      "default": 10.0,
+      "title": "Total Budget Usd",
+      "type": "number"
+    },
+    "spent_usd": {
+      "default": 0.0,
+      "title": "Spent Usd",
+      "type": "number"
+    },
+    "remaining_usd": {
+      "default": 10.0,
+      "title": "Remaining Usd",
+      "type": "number"
+    }
+  },
+  "title": "BudgetInfo",
+  "type": "object"
+}

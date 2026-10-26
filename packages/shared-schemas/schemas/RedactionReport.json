@@ -1,0 +1,27 @@
+{
+  "description": "Summary of redactions applied to an evidence file.",
+  "properties": {
+    "patterns_matched": {
+      "default": 0,
+      "title": "Patterns Matched",
+      "type": "integer"
+    },
+    "positions": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Positions",
+      "type": "array"
+    },
+    "rules_applied": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Rules Applied",
+      "type": "array"
+    }
+  },
+  "title": "RedactionReport",
+  "type": "object"
+}

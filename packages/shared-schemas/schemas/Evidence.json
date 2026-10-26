@@ -1,0 +1,103 @@
+{
+  "$defs": {
+    "EvidenceTrust": {
+      "description": "Trust level for evidence items. Always untrusted from tools/imports.",
+      "enum": [
+        "untrusted"
+      ],
+      "title": "EvidenceTrust",
+      "type": "string"
+    },
+    "RedactionReport": {
+      "description": "Summary of redactions applied to an evidence file.",
+      "properties": {
+        "patterns_matched": {
+          "default": 0,
+          "title": "Patterns Matched",
+          "type": "integer"
+        },
+        "positions": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Positions",
+          "type": "array"
+        },
+        "rules_applied": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rules Applied",
+          "type": "array"
+        }
+      },
+      "title": "RedactionReport",
+      "type": "object"
+    }
+  },
+  "description": "An evidence item: imported artifact or tool output.",
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "kind": {
+      "default": "",
+      "title": "Kind",
+      "type": "string"
+    },
+    "filename": {
+      "default": "",
+      "title": "Filename",
+      "type": "string"
+    },
+    "sha256": {
+      "default": "",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "size": {
+      "default": 0,
+      "title": "Size",
+      "type": "integer"
+    },
+    "source": {
+      "default": "",
+      "title": "Source",
+      "type": "string"
+    },
+    "redaction_report": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RedactionReport"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "original_path": {
+      "default": "",
+      "title": "Original Path",
+      "type": "string"
+    },
+    "redacted_path": {
+      "default": "",
+      "title": "Redacted Path",
+      "type": "string"
+    },
+    "trust": {
+      "$ref": "#/$defs/EvidenceTrust",
+      "default": "untrusted"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    }
+  },
+  "title": "Evidence",
+  "type": "object"
+}

@@ -1,0 +1,55 @@
+{
+  "$defs": {
+    "ScopeDecision": {
+      "description": "Scope engine decision for a proposed action.",
+      "enum": [
+        "allow",
+        "deny",
+        "needs_approval"
+      ],
+      "title": "ScopeDecision",
+      "type": "string"
+    }
+  },
+  "description": "Output of the deterministic scope engine.",
+  "properties": {
+    "decision": {
+      "$ref": "#/$defs/ScopeDecision"
+    },
+    "reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Reasons",
+      "type": "array"
+    },
+    "rule_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Rule Ids",
+      "type": "array"
+    },
+    "normalized_target": {
+      "title": "Normalized Target",
+      "type": "string"
+    },
+    "payload_hash": {
+      "default": "",
+      "title": "Payload Hash",
+      "type": "string"
+    },
+    "evaluated_at": {
+      "format": "date-time",
+      "title": "Evaluated At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "decision",
+    "reasons",
+    "normalized_target"
+  ],
+  "title": "ScopeEvaluationResult",
+  "type": "object"
+}

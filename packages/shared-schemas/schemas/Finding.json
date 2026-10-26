@@ -1,0 +1,331 @@
+{
+  "$defs": {
+    "Claim": {
+      "description": "A labeled statement with epistemic status and evidence citations.",
+      "properties": {
+        "claim_id": {
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/ClaimType"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "reasoning": {
+          "default": "",
+          "title": "Reasoning",
+          "type": "string"
+        },
+        "contradictions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Contradictions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "statement"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "ClaimType": {
+      "description": "Labels for claims that distinguish epistemic status.",
+      "enum": [
+        "fact",
+        "inference",
+        "hypothesis",
+        "unknown"
+      ],
+      "title": "ClaimType",
+      "type": "string"
+    },
+    "EvidenceRef": {
+      "description": "A pointer to a stored evidence record.",
+      "properties": {
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "byte_range": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Byte Range"
+        },
+        "line_range": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line Range"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id"
+      ],
+      "title": "EvidenceRef",
+      "type": "object"
+    },
+    "FindingState": {
+      "description": "Finding lifecycle states.",
+      "enum": [
+        "new",
+        "candidate",
+        "investigating",
+        "needs_evidence",
+        "verified",
+        "report_drafted",
+        "submitted",
+        "triaged",
+        "resolved",
+        "false_positive",
+        "duplicate",
+        "out_of_scope",
+        "not_applicable",
+        "rejected",
+        "closed"
+      ],
+      "title": "FindingState",
+      "type": "string"
+    },
+    "SeverityLevel": {
+      "description": "Vulnerability severity levels.",
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low",
+        "informational"
+      ],
+      "title": "SeverityLevel",
+      "type": "string"
+    }
+  },
+  "description": "A security finding through its lifecycle.",
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "project_id": {
+      "title": "Project Id",
+      "type": "string"
+    },
+    "program_id": {
+      "title": "Program Id",
+      "type": "string"
+    },
+    "asset_id": {
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "category": {
+      "default": "",
+      "title": "Category",
+      "type": "string"
+    },
+    "title": {
+      "default": "",
+      "title": "Title",
+      "type": "string"
+    },
+    "description": {
+      "default": "",
+      "title": "Description",
+      "type": "string"
+    },
+    "source": {
+      "default": "",
+      "title": "Source",
+      "type": "string"
+    },
+    "hypothesis": {
+      "default": "",
+      "title": "Hypothesis",
+      "type": "string"
+    },
+    "evidence_refs": {
+      "items": {
+        "$ref": "#/$defs/EvidenceRef"
+      },
+      "title": "Evidence Refs",
+      "type": "array"
+    },
+    "claims": {
+      "items": {
+        "$ref": "#/$defs/Claim"
+      },
+      "title": "Claims",
+      "type": "array"
+    },
+    "reproduction_procedure": {
+      "default": "",
+      "title": "Reproduction Procedure",
+      "type": "string"
+    },
+    "expected_behavior": {
+      "default": "",
+      "title": "Expected Behavior",
+      "type": "string"
+    },
+    "actual_behavior": {
+      "default": "",
+      "title": "Actual Behavior",
+      "type": "string"
+    },
+    "demonstrated_impact": {
+      "default": "",
+      "title": "Demonstrated Impact",
+      "type": "string"
+    },
+    "severity": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SeverityLevel"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "severity_rationale": {
+      "default": "",
+      "title": "Severity Rationale",
+      "type": "string"
+    },
+    "cvss_vector": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cvss Vector"
+    },
+    "cvss_score": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cvss Score"
+    },
+    "confidence": {
+      "default": "",
+      "title": "Confidence",
+      "type": "string"
+    },
+    "verification_status": {
+      "default": "",
+      "title": "Verification Status",
+      "type": "string"
+    },
+    "duplicate_check_status": {
+      "default": "",
+      "title": "Duplicate Check Status",
+      "type": "string"
+    },
+    "remediation": {
+      "default": "",
+      "title": "Remediation",
+      "type": "string"
+    },
+    "related_investigations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Related Investigations",
+      "type": "array"
+    },
+    "report_history": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Report History",
+      "type": "array"
+    },
+    "triage_outcome": {
+      "default": "",
+      "title": "Triage Outcome",
+      "type": "string"
+    },
+    "state": {
+      "$ref": "#/$defs/FindingState",
+      "default": "new"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "project_id",
+    "program_id",
+    "asset_id"
+  ],
+  "title": "Finding",
+  "type": "object"
+}

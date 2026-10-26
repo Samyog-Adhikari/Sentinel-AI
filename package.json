@@ -1,0 +1,22 @@
+{
+  "name": "sentinel-ai",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AI-orchestrated bug bounty research platform",
+  "scripts": {
+    "dev": "concurrently --names runtime,frontend --prefix-colors blue,green \"pnpm run dev:runtime\" \"pnpm run dev:frontend\"",
+    "dev:runtime": "cd runtime && .\\.venv\\Scripts\\python.exe -m sentinel_ai",
+    "dev:frontend": "cd frontend && pnpm dev",
+    "build": "pnpm --filter @sentinel-ai/shared-schemas build && pnpm --filter @sentinel-ai/frontend build",
+    "test": "pnpm --filter @sentinel-ai/frontend test && cd runtime && .\\.venv\\Scripts\\python.exe -m pytest",
+    "test:frontend": "pnpm --filter @sentinel-ai/frontend test",
+    "test:runtime": "cd runtime && .\\.venv\\Scripts\\python.exe -m pytest",
+    "lint": "pnpm --filter @sentinel-ai/shared-schemas lint && pnpm --filter @sentinel-ai/frontend lint && cd runtime && .\\.venv\\Scripts\\ruff.exe check . && .\\.venv\\Scripts\\python.exe -m mypy sentinel_ai tests",
+    "generate:types": "cd runtime && .\\.venv\\Scripts\\python.exe -m sentinel_ai.codegen.export_schemas && cd ../packages/shared-schemas && pnpm build",
+    "clean": "rimraf frontend/.next frontend/node_modules packages/shared-schemas/node_modules packages/shared-schemas/dist runtime/.venv"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "rimraf": "^6.0.1"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "$defs": {
+    "AssetKind": {
+      "description": "Types of assets that can be in scope.",
+      "enum": [
+        "domain",
+        "url",
+        "app",
+        "api"
+      ],
+      "title": "AssetKind",
+      "type": "string"
+    },
+    "ScopeStatus": {
+      "description": "Scope evaluation result for an asset.",
+      "enum": [
+        "in_scope",
+        "out_of_scope",
+        "unresolved"
+      ],
+      "title": "ScopeStatus",
+      "type": "string"
+    }
+  },
+  "description": "An asset within a program's scope.",
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "kind": {
+      "$ref": "#/$defs/AssetKind"
+    },
+    "value": {
+      "title": "Value",
+      "type": "string"
+    },
+    "scope_status": {
+      "$ref": "#/$defs/ScopeStatus",
+      "default": "unresolved"
+    },
+    "scope_rule_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Scope Rule Ids",
+      "type": "array"
+    },
+    "last_checked_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Last Checked At"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "kind",
+    "value"
+  ],
+  "title": "Asset",
+  "type": "object"
+}

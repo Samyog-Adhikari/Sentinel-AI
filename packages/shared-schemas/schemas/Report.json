@@ -1,0 +1,33 @@
+{
+  "description": "A vulnerability report.",
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "finding_id": {
+      "title": "Finding Id",
+      "type": "string"
+    },
+    "template_id": {
+      "default": "",
+      "title": "Template Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "finding_id"
+  ],
+  "title": "Report",
+  "type": "object"
+}

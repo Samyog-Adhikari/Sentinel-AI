@@ -1,0 +1,38 @@
+{
+  "description": "A triage response from a bug bounty program.",
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "finding_id": {
+      "title": "Finding Id",
+      "type": "string"
+    },
+    "message": {
+      "default": "",
+      "title": "Message",
+      "type": "string"
+    },
+    "classification": {
+      "default": "",
+      "title": "Classification",
+      "type": "string"
+    },
+    "response_notes": {
+      "default": "",
+      "title": "Response Notes",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "finding_id"
+  ],
+  "title": "TriageEvent",
+  "type": "object"
+}

@@ -1,0 +1,109 @@
+{
+  "$defs": {
+    "ApprovalDecision": {
+      "description": "Approval states.",
+      "enum": [
+        "requested",
+        "approved",
+        "denied",
+        "expired",
+        "consumed"
+      ],
+      "title": "ApprovalDecision",
+      "type": "string"
+    },
+    "ApprovalScope": {
+      "description": "Whether an approval is single-use or a bounded allowance.",
+      "enum": [
+        "single_use",
+        "allowance"
+      ],
+      "title": "ApprovalScope",
+      "type": "string"
+    }
+  },
+  "description": "An approval request for a consequential action.",
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "action_description": {
+      "title": "Action Description",
+      "type": "string"
+    },
+    "payload_hash": {
+      "title": "Payload Hash",
+      "type": "string"
+    },
+    "rule_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Rule Ids",
+      "type": "array"
+    },
+    "requested_at": {
+      "format": "date-time",
+      "title": "Requested At",
+      "type": "string"
+    },
+    "expires_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expires At"
+    },
+    "decision": {
+      "$ref": "#/$defs/ApprovalDecision",
+      "default": "requested"
+    },
+    "decided_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Decided At"
+    },
+    "scope": {
+      "$ref": "#/$defs/ApprovalScope",
+      "default": "single_use"
+    },
+    "max_uses": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Max Uses"
+    },
+    "uses": {
+      "default": 0,
+      "title": "Uses",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "action_description",
+    "payload_hash"
+  ],
+  "title": "Approval",
+  "type": "object"
+}

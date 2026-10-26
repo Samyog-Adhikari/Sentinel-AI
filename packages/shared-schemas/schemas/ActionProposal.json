@@ -1,0 +1,54 @@
+{
+  "description": "An action proposed by an agent or researcher for scope validation.",
+  "properties": {
+    "action_type": {
+      "default": "http_request",
+      "title": "Action Type",
+      "type": "string"
+    },
+    "tool": {
+      "default": "curl",
+      "title": "Tool",
+      "type": "string"
+    },
+    "target": {
+      "title": "Target",
+      "type": "string"
+    },
+    "method": {
+      "default": "GET",
+      "title": "Method",
+      "type": "string"
+    },
+    "rate": {
+      "default": 1.0,
+      "title": "Rate",
+      "type": "number"
+    },
+    "account_used": {
+      "default": "test_account",
+      "title": "Account Used",
+      "type": "string"
+    },
+    "is_own_account": {
+      "default": true,
+      "title": "Is Own Account",
+      "type": "boolean"
+    },
+    "justification": {
+      "default": "",
+      "title": "Justification",
+      "type": "string"
+    },
+    "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+    }
+  },
+  "required": [
+    "target"
+  ],
+  "title": "ActionProposal",
+  "type": "object"
+}

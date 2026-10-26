@@ -1,0 +1,22 @@
+{
+  "description": "Estimated cost for a task or plan.",
+  "properties": {
+    "input_tokens": {
+      "default": 0,
+      "title": "Input Tokens",
+      "type": "integer"
+    },
+    "output_tokens": {
+      "default": 0,
+      "title": "Output Tokens",
+      "type": "integer"
+    },
+    "estimated_usd": {
+      "default": 0.0,
+      "title": "Estimated Usd",
+      "type": "number"
+    }
+  },
+  "title": "CostEstimate",
+  "type": "object"
+}
