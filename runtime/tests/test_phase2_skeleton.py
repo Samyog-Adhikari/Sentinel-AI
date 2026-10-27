@@ -269,12 +269,10 @@ async def test_stub_endpoints_standard_envelope() -> None:
         stub_checks = [
             ("GET", "/v1/session", None),
             ("POST", "/v1/session/export", {}),
-            ("GET", "/v1/tasks/task-1", None),
             ("POST", "/v1/projects/p1/chat", {"message": "hello"}),
             ("GET", "/v1/evidence/ev-1", None),
             ("GET", "/v1/findings", None),
             ("PATCH", "/v1/findings/f-1", {"title": "Updated"}),
-            ("GET", "/v1/approvals", None),
             ("GET", "/v1/integrations", None),
             ("GET", "/v1/usage", None),
         ]

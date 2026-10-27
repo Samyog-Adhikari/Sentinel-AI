@@ -22,19 +22,28 @@ export function Header({ programName, targetCount, budgetRemaining }: HeaderProp
         padding: "0 24px",
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-        <h1 style={{ fontSize: "18px", margin: 0 }}>{programName}</h1>
-        <span className="badge badge-muted">{targetCount} scoped assets</span>
+      <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+        <h1 style={{ fontSize: "15px", fontWeight: 600, color: "var(--ink)", margin: 0 }}>
+          {programName}
+        </h1>
+        <span className="badge badge-muted" style={{ fontSize: "11px" }}>
+          {targetCount} {targetCount === 1 ? "finding" : "findings"} recorded
+        </span>
       </div>
 
-      <div style={{ display: "flex", alignItems: "center", gap: "20px", fontSize: "14px" }}>
-        <div>
-          <span style={{ color: "var(--ink-muted)", marginRight: "6px" }}>API Budget:</span>
-          <span style={{ fontFamily: "var(--font-mono)", fontWeight: 600 }}>${budgetRemaining.toFixed(2)}</span>
+      <div style={{ display: "flex", alignItems: "center", gap: "18px", fontSize: "13px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+          <span style={{ color: "var(--ink-muted)" }}>Token Budget:</span>
+          <span style={{ fontFamily: "var(--font-mono)", fontWeight: 600, color: "var(--accent)" }}>
+            ${budgetRemaining.toFixed(2)}
+          </span>
         </div>
-        <div>
-          <span style={{ color: "var(--ink-muted)", marginRight: "6px" }}>Audit Trail:</span>
-          <span className="badge badge-verified">Hash-chained</span>
+        <div style={{ height: "14px", width: "1px", background: "var(--line)" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+          <span style={{ color: "var(--ink-muted)" }}>Audit Ledger:</span>
+          <span className="badge badge-verified">
+            Immutable SHA-256
+          </span>
         </div>
       </div>
     </header>

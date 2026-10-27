@@ -243,8 +243,9 @@ class ProgramProfile(BaseModel):
 class Asset(BaseModel):
     """An asset within a program's scope."""
     id: str = Field(default_factory=new_id)
+    project_id: str = ""
     kind: AssetKind
-    value: str
+    target: str
     scope_status: ScopeStatus = ScopeStatus.UNRESOLVED
     scope_rule_ids: list[str] = Field(default_factory=list)
     last_checked_at: datetime | None = None

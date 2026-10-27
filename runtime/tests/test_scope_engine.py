@@ -160,7 +160,7 @@ def test_explicit_project_assets_included() -> None:
     profile = get_meta_program_profile()
     custom_asset = Asset(
         kind=AssetKind.DOMAIN,
-        value="staging-partner.custom-meta-partner.com",
+        target="staging-partner.custom-meta-partner.com",
         scope_status=ScopeStatus.IN_SCOPE,
     )
 

@@ -7,12 +7,20 @@ while the SSE event stream provides live project update transport.
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
 from typing import TYPE_CHECKING, Any, cast
 
 from fastapi import APIRouter, HTTPException, Request, status
+from pydantic import BaseModel, Field
 from sse_starlette.sse import EventSourceResponse
 
-from sentinel_ai.models import ProgramProfile
+from sentinel_ai.models import (
+    Approval,
+    ApprovalDecision,
+    ProgramProfile,
+    Task,
+    TaskStatus,
+)
 from sentinel_ai.scope.evaluator import ActionProposal
 
 if TYPE_CHECKING:
@@ -172,24 +180,69 @@ async def evaluate_scope_endpoint(proposal: ActionProposal, request: Request) ->
 # Orchestrated Tasks
 # ---------------------------------------------------------------------------
 
+class CreateTaskRequest(BaseModel):
+    """Payload to create and schedule an orchestrated task."""
+    task_type: str
+    inputs: dict[str, Any] = Field(default_factory=dict)
+    depends_on: list[str] = Field(default_factory=list)
+
+
 @router.get("/projects/{project_id}/tasks")
-async def list_project_tasks(project_id: str) -> Any:
-    return not_implemented(f"list_project_tasks:{project_id}")
+async def list_project_tasks(project_id: str, request: Request) -> list[dict[str, Any]]:
+    """List all orchestrated tasks for a given research project."""
+    session_store = request.app.state.session_store
+    all_tasks = await session_store.tasks.list_all()
+    return [
+        t.model_dump()
+        for t in all_tasks
+        if isinstance(t, Task)
+        and t.inputs.get("_project_id") == project_id
+    ]
 
 
 @router.post("/projects/{project_id}/tasks")
-async def create_project_task(project_id: str) -> Any:
-    return not_implemented(f"create_project_task:{project_id}")
+async def create_project_task(
+    project_id: str,
+    body: CreateTaskRequest,
+    request: Request,
+) -> dict[str, Any]:
+    """Queue a new orchestrated task in the project DAG."""
+    orchestrator = request.app.state.orchestrator
+    task = await orchestrator.create_task(
+        project_id=project_id,
+        task_type=body.task_type,
+        inputs=body.inputs,
+        depends_on=body.depends_on,
+    )
+    return cast("dict[str, Any]", task.model_dump())
 
 
 @router.get("/tasks/{task_id}")
-async def get_task(task_id: str) -> Any:
-    return not_implemented(f"get_task:{task_id}")
+async def get_task(task_id: str, request: Request) -> dict[str, Any]:
+    """Retrieve details and execution status of a task."""
+    session_store = request.app.state.session_store
+    task = await session_store.tasks.get(task_id)
+    if not task or not isinstance(task, Task):
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Task '{task_id}' not found",
+        )
+    return cast("dict[str, Any]", task.model_dump())
 
 
 @router.post("/tasks/{task_id}/cancel")
-async def cancel_task(task_id: str) -> Any:
-    return not_implemented(f"cancel_task:{task_id}")
+async def cancel_task(task_id: str, request: Request) -> dict[str, Any]:
+    """Cancel a queued or running task."""
+    session_store = request.app.state.session_store
+    task = await session_store.tasks.get(task_id)
+    if not task or not isinstance(task, Task):
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Task '{task_id}' not found",
+        )
+    task.status = TaskStatus.CANCELLED
+    await session_store.tasks.put(task.id, task)
+    return cast("dict[str, Any]", task.model_dump())
 
 
 # ---------------------------------------------------------------------------
@@ -263,19 +316,54 @@ async def transition_finding_state(finding_id: str) -> Any:
 # Human Approvals
 # ---------------------------------------------------------------------------
 
+class DecideApprovalRequest(BaseModel):
+    """Payload to approve or deny an action proposal requiring human sign-off."""
+    decision: ApprovalDecision
+    notes: str = ""
+
+
 @router.get("/approvals")
-async def list_approvals() -> Any:
-    return not_implemented("list_approvals")
+async def list_approvals(request: Request) -> list[dict[str, Any]]:
+    """List all pending or completed human approvals."""
+    session_store = request.app.state.session_store
+    all_approvals = await session_store.approvals.list_all()
+    return [
+        a.model_dump()
+        for a in all_approvals
+        if isinstance(a, Approval)
+    ]
 
 
 @router.get("/projects/{project_id}/approvals")
-async def list_project_approvals(project_id: str) -> Any:
-    return not_implemented(f"list_project_approvals:{project_id}")
+async def list_project_approvals(project_id: str, request: Request) -> list[dict[str, Any]]:
+    """List approvals for a specific project."""
+    session_store = request.app.state.session_store
+    all_approvals = await session_store.approvals.list_all()
+    return [
+        a.model_dump()
+        for a in all_approvals
+        if isinstance(a, Approval)
+    ]
 
 
 @router.post("/approvals/{approval_id}/decide")
-async def decide_approval(approval_id: str) -> Any:
-    return not_implemented(f"decide_approval:{approval_id}")
+async def decide_approval(
+    approval_id: str,
+    body: DecideApprovalRequest,
+    request: Request,
+) -> dict[str, Any]:
+    """Record human approval or denial for a consequential action."""
+    session_store = request.app.state.session_store
+    approval = await session_store.approvals.get(approval_id)
+    if not approval or not isinstance(approval, Approval):
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Approval request '{approval_id}' not found",
+        )
+    approval.decision = body.decision
+    approval.decided_at = datetime.now(UTC)
+    await session_store.approvals.put(approval.id, approval)
+    return cast("dict[str, Any]", approval.model_dump())
 
 
 # ---------------------------------------------------------------------------

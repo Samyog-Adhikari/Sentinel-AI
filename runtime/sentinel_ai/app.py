@@ -29,6 +29,7 @@ from sentinel_ai.errors import (
     validation_exception_handler,
 )
 from sentinel_ai.events import ProjectEventBus
+from sentinel_ai.orchestrator import MockModelAdapter, OrchestratorEngine
 from sentinel_ai.security import (
     CSRFMiddleware,
     RateLimitMiddleware,
@@ -117,6 +118,10 @@ def create_app(
     session_storage = storage or SessionStorage()
     event_bus = ProjectEventBus()
     session_store = SessionStore()
+    orchestrator = OrchestratorEngine(
+        session_store=session_store,
+        model_adapter=MockModelAdapter(),
+    )
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
@@ -125,6 +130,7 @@ def create_app(
         app.state.storage = session_storage
         app.state.event_bus = event_bus
         app.state.session_store = session_store
+        app.state.orchestrator = orchestrator
         try:
             yield
         finally:
@@ -146,6 +152,7 @@ def create_app(
     app.state.storage = session_storage
     app.state.event_bus = event_bus
     app.state.session_store = session_store
+    app.state.orchestrator = orchestrator
 
     # Register structured error handlers
     app.add_exception_handler(SentinelAPIError, sentinel_api_error_handler)  # type: ignore[arg-type]

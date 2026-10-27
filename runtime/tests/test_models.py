@@ -49,11 +49,11 @@ def test_program_profile_creation() -> None:
 def test_asset_model_validation() -> None:
     asset = Asset(
         kind=AssetKind.DOMAIN,
-        value="target.com",
+        target="target.com",
         scope_status=ScopeStatus.IN_SCOPE,
     )
     assert asset.kind == AssetKind.DOMAIN
-    assert asset.value == "target.com"
+    assert asset.target == "target.com"
     assert asset.scope_status == ScopeStatus.IN_SCOPE
 
 

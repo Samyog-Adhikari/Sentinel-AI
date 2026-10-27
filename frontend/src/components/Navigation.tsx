@@ -31,7 +31,7 @@ export function Navigation({ currentTab, onTabChange }: NavProps) {
     }
 
     check();
-    const interval = setInterval(check, 5000);
+    const interval = setInterval(check, 4000);
     return () => {
       isMounted = false;
       clearInterval(interval);
@@ -39,26 +39,45 @@ export function Navigation({ currentTab, onTabChange }: NavProps) {
   }, []);
 
   const navItems = [
-    { id: "overview", label: "Program & Scope" },
-    { id: "findings", label: "Findings & Triage" },
-    { id: "evidence", label: "Evidence Vault" },
-    { id: "tasks", label: "Agent Orchestration" },
-    { id: "approvals", label: "Human Approvals" },
-    { id: "reports", label: "Reports" },
+    { id: "overview", label: "Program & Scope", icon: "🌐" },
+    { id: "findings", label: "Findings & Triage", icon: "🛡️" },
+    { id: "evidence", label: "Evidence Vault", icon: "🔒" },
+    { id: "tools", label: "Tools & MCP Gateway", icon: "⚡" },
+    { id: "tasks", label: "Agent Orchestration", icon: "🤖" },
+    { id: "approvals", label: "Human Approvals", icon: "🔑" },
+    { id: "reports", label: "Reports", icon: "📄" },
   ];
 
   return (
     <nav className="sidebar" id="main-navigation" aria-label="Main Navigation">
-      <div style={{ padding: "20px 16px", borderBottom: "1px solid var(--line)" }}>
-        <h2 style={{ fontSize: "16px", letterSpacing: "0.05em", textTransform: "uppercase", color: "var(--accent)" }}>
-          Sentinel AI
-        </h2>
-        <span style={{ fontSize: "12px", color: "var(--ink-muted)", fontFamily: "var(--font-mono)" }}>
-          Local Runtime v{version}
-        </span>
+      {/* Brand Header */}
+      <div style={{ padding: "20px 18px", borderBottom: "1px solid var(--line)" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          <div
+            style={{
+              width: "10px",
+              height: "10px",
+              borderRadius: "50%",
+              background: "var(--accent)",
+              boxShadow: "0 0 10px var(--accent)",
+            }}
+          />
+          <h2 style={{ fontSize: "16px", letterSpacing: "0.02em", fontWeight: 700, color: "#FFFFFF" }}>
+            SENTINEL AI
+          </h2>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: "6px", marginTop: "4px" }}>
+          <span style={{ fontSize: "11px", color: "var(--ink-muted)", fontFamily: "var(--font-mono)" }}>
+            Runtime v{version}
+          </span>
+          <span className="badge" style={{ fontSize: "9px", padding: "1px 4px", color: "var(--cyber-blue)" }}>
+            MCP
+          </span>
+        </div>
       </div>
 
-      <div style={{ padding: "12px 8px", display: "flex", flexDirection: "column", gap: "2px", flex: 1 }}>
+      {/* Navigation Links */}
+      <div style={{ padding: "12px 10px", display: "flex", flexDirection: "column", gap: "3px", flex: 1 }}>
         {navItems.map((item) => {
           const isActive = currentTab === item.id;
           return (
@@ -68,36 +87,76 @@ export function Navigation({ currentTab, onTabChange }: NavProps) {
               onClick={() => onTabChange(item.id)}
               style={{
                 textAlign: "left",
-                padding: "8px 12px",
+                padding: "9px 12px",
                 borderRadius: "var(--radius)",
                 background: isActive ? "var(--surface)" : "transparent",
-                color: isActive ? "var(--ink)" : "var(--ink-muted)",
-                border: "none",
+                color: isActive ? "#FFFFFF" : "var(--ink-muted)",
+                border: "1px solid",
+                borderColor: isActive ? "var(--line-strong)" : "transparent",
                 fontWeight: isActive ? 600 : 400,
+                fontSize: "13px",
                 cursor: "pointer",
+                display: "flex",
+                alignItems: "center",
+                gap: "10px",
+                transition: "all 150ms ease",
               }}
             >
-              {item.label}
+              <span style={{ fontSize: "14px", opacity: isActive ? 1 : 0.7 }}>{item.icon}</span>
+              <span style={{ flex: 1 }}>{item.label}</span>
+              {isActive && (
+                <div
+                  style={{
+                    width: "4px",
+                    height: "12px",
+                    borderRadius: "2px",
+                    background: "var(--accent)",
+                  }}
+                />
+              )}
             </button>
           );
         })}
       </div>
 
-      <div style={{ padding: "16px", borderTop: "1px solid var(--line)", fontSize: "12px", color: "var(--ink-muted)" }}>
-        <div>Runtime: 127.0.0.1:8765</div>
+      {/* Footer Connection Status */}
+      <div
+        style={{
+          padding: "16px 18px",
+          borderTop: "1px solid var(--line)",
+          fontSize: "12px",
+          background: "rgba(0, 0, 0, 0.2)",
+        }}
+      >
+        <div style={{ fontFamily: "var(--font-mono)", fontSize: "11px", color: "var(--ink-faint)" }}>
+          127.0.0.1:8765
+        </div>
         <div
           style={{
-            marginTop: "4px",
+            marginTop: "6px",
             color: runtimeStatus === "connected" ? "var(--verified)" : "var(--caution)",
             display: "flex",
             alignItems: "center",
-            gap: "6px",
+            gap: "7px",
+            fontSize: "12px",
+            fontWeight: 500,
           }}
         >
-          <span>●</span>
+          <span
+            style={{
+              width: "7px",
+              height: "7px",
+              borderRadius: "50%",
+              background: runtimeStatus === "connected" ? "var(--verified)" : "var(--caution)",
+              boxShadow:
+                runtimeStatus === "connected"
+                  ? "0 0 8px var(--verified)"
+                  : "0 0 8px var(--caution)",
+            }}
+          />
           <span>
-            {runtimeStatus === "connected" && "Loopback Connected"}
-            {runtimeStatus === "disconnected" && "Runtime Offline (pnpm dev:runtime)"}
+            {runtimeStatus === "connected" && "Loopback Online"}
+            {runtimeStatus === "disconnected" && "Runtime Offline"}
             {runtimeStatus === "checking" && "Connecting..."}
           </span>
         </div>

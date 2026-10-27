@@ -158,9 +158,9 @@ def evaluate_scope(
     # Check explicit project assets
     if not in_scope_matched:
         for asset in assets:
-            if match_scope_pattern(asset.value, normalized_target, hostname):
+            if match_scope_pattern(asset.target, normalized_target, hostname):
                 in_scope_matched = True
-                matched_pattern = f"explicit_asset:{asset.value}"
+                matched_pattern = f"explicit_asset:{asset.target}"
                 break
 
     if not in_scope_matched:
